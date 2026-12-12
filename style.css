@@ -1,0 +1,155 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f2f5f1;
+    color: #24352a;
+    font: 15px Arial, sans-serif;
+}
+
+header {
+    background: #25583c;
+    color: white;
+    padding: 24px max(20px, calc((100% - 1100px) / 2));
+}
+
+h1 {
+    font-size: 26px;
+    margin: 0;
+}
+
+header p {
+    margin-bottom: 0;
+}
+
+main {
+    max-width: 1140px;
+    margin: auto;
+    padding: 16px;
+}
+
+section {
+    background: white;
+    border: 1px solid #d6e0d7;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 16px;
+}
+
+h2 {
+    font-size: 19px;
+    margin-top: 0;
+}
+
+h3 {
+    font-size: 15px;
+}
+
+label {
+    display: block;
+    margin: 8px 0;
+}
+
+input,
+select,
+button {
+    font: inherit;
+    padding: 8px;
+    border: 1px solid #aab9ac;
+    border-radius: 4px;
+    max-width: 100%;
+}
+
+label input,
+label select {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+}
+
+button {
+    background: #296341;
+    color: white;
+    border: 0;
+    cursor: pointer;
+    margin: 4px 4px 4px 0;
+}
+
+button:hover {
+    background: #1a452b;
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 8px;
+}
+
+.pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+canvas,
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+canvas {
+    border: 1px solid #ddd;
+}
+
+#original {
+    cursor: crosshair;
+}
+
+.scroll {
+    overflow: auto;
+    max-height: 340px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13px;
+}
+
+th,
+td {
+    border: 1px solid #d9e1d9;
+    padding: 7px;
+    text-align: left;
+}
+
+th {
+    background: #e8f0e7;
+    position: sticky;
+    top: 0;
+}
+
+pre {
+    background: #edf2ed;
+    padding: 12px;
+    overflow: auto;
+}
+
+.charts canvas {
+    margin: 12px 0;
+    width: 100%;
+}
+
+.note {
+    font-size: 13px;
+    color: #58665b;
+}
+
+@media (max-width: 650px) {
+    .pair {
+        grid-template-columns: 1fr;
+    }
+}

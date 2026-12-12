@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Eksperimen Citra Tanaman</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <header>
+            <h1>Eksperimen Pengolahan Citra Tanaman</h1>
+            <p>Kelompok 5 · Pengolahan Citra Digital</p>
+        </header>
+        <main>
+            <section>
+                <h2>1. Dataset dan karakteristik foto</h2>
+                <input id="files" type="file" accept="image/*" multiple />
+                <p id="count">0 foto</p>
+                <label>
+                    Pilih foto
+                    <select id="photos"></select>
+                </label>
+                <div class="fields">
+                    <label>
+                        Objek / tanaman
+                        <input id="plant" />
+                    </label>
+                    <label>
+                        Lokasi
+                        <input id="place" />
+                    </label>
+                    <label>
+                        Sumber cahaya
+                        <input id="light" />
+                    </label>
+                    <label>
+                        Kondisi lingkungan
+                        <input id="env" />
+                    </label>
+                    <label>
+                        Kamera
+                        <input id="camera" />
+                    </label>
+                    <label>
+                        Jarak (cm)
+                        <input id="distance" type="number" min="0" />
+                    </label>
+                </div>
+                <button id="saveMeta">Simpan metadata</button>
+                <button id="exportMeta">Unduh CSV dataset</button>
+                <p id="info"></p>
+            </section>
+
+            <section>
+                <h2>2. Sampling, kuantisasi dan operasi dasar</h2>
+                <div class="fields">
+                    <label>
+                        Operasi
+                        <select id="op">
+                            <option value="original">Asli</option>
+                            <option value="sampling">Sampling / scaling</option>
+                            <option value="quant">Kuantisasi grayscale</option>
+                            <option value="gray">Grayscale</option>
+                            <option value="negative">Negatif RGB</option>
+                            <option value="bright">Brightening RGB</option>
+                            <option value="equal">
+                                Histogram equalization grayscale
+                            </option>
+                            <option value="r">Kanal Red</option>
+                            <option value="g">Kanal Green</option>
+                            <option value="b">Kanal Blue</option>
+                            <option value="h">Hue</option>
+                            <option value="s">Saturation</option>
+                            <option value="i">Intensity</option>
+                        </select>
+                    </label>
+                    <label>
+                        Skala (%)
+                        <select id="scale">
+                            <option>100</option>
+                            <option>50</option>
+                            <option>25</option>
+                            <option>10</option>
+                        </select>
+                    </label>
+                    <label>
+                        Tingkat keabuan
+                        <select id="levels">
+                            <option>256</option>
+                            <option>128</option>
+                            <option>64</option>
+                            <option>16</option>
+                            <option>4</option>
+                            <option>2</option>
+                        </select>
+                    </label>
+                    <label>
+                        Penambahan kecerahan
+                        <input id="bright" type="number" min="0" max="255" value="30" />
+                    </label>
+                </div>
+                <button id="apply">Terapkan pada foto asli</button>
+                <button id="download">Unduh hasil PNG</button>
+                <button id="exportExp">Unduh CSV eksperimen</button>
+                <p id="resultInfo"></p>
+                <div class="pair">
+                    <div>
+                        <h3>Citra asli (klik untuk mengambil piksel)</h3>
+                        <canvas id="original"></canvas>
+                    </div>
+                    <div>
+                        <h3>Hasil pengolahan</h3>
+                        <canvas id="result"></canvas>
+                    </div>
+                </div>
+                <div class="pair">
+                    <div>
+                        <h3>Histogram asli (grayscale)</h3>
+                        <canvas id="hist1" width="512" height="220"></canvas>
+                    </div>
+                    <div>
+                        <h3>Histogram hasil (grayscale)</h3>
+                        <canvas id="hist2" width="512" height="220"></canvas>
+                    </div>
+                </div>
+                <button id="saveHist">Unduh histogram</button>
+            </section>
+
+            <section>
+                <h2>3. Pengamatan piksel RGB dan HSI</h2>
+                <p>
+                    Klik bagian daun yang sama pada setiap foto. Beri label T1–T5. Hue
+                    tidak terdefinisi untuk warna akromatik. Grafik menggunakan skala
+                    terpisah untuk RGB/I, H dan S.
+                </p>
+                <label>
+                    Label titik
+                    <input id="point" value="T1" />
+                </label>
+                <button id="exportPoints">Unduh CSV piksel</button>
+                <button id="clearPoints">Hapus data piksel</button>
+                <p id="pixel"></p>
+                <div class="scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Foto</th>
+                                <th>Titik</th>
+                                <th>x</th>
+                                <th>y</th>
+                                <th>R</th>
+                                <th>G</th>
+                                <th>B</th>
+                                <th>H (°)</th>
+                                <th>S (%)</th>
+                                <th>I</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pointRows"></tbody>
+                    </table>
+                </div>
+                <h3>Matriks grayscale 5 × 5 di sekitar titik terakhir</h3>
+                <pre id="matrix">Klik citra asli.</pre>
+                <label>
+                    Filter grafik berdasarkan label titik
+                    <input id="chartFilter" placeholder="T1 (kosong = semua)" />
+                </label>
+                <button id="saveCharts">Unduh grafik</button>
+                <div class="charts">
+                    <canvas id="rgbChart" width="900" height="280"></canvas>
+                    <canvas id="hChart" width="900" height="280"></canvas>
+                    <canvas id="sChart" width="900" height="280"></canvas>
+                </div>
+            </section>
+
+            <section>
+                <h2>4. Perbandingan format</h2>
+                <p>
+                    Ekspor foto asli dengan resolusi sama. JPEG kualitas 0,9; PNG
+                    lossless; TIFF RGB 8-bit per kanal tanpa kompresi. Ukuran berasal
+                    dari file yang benar-benar dibuat. Konversi tidak mengembalikan
+                    detail yang sudah hilang.
+                </p>
+                <button id="compare">Buat JPEG, PNG, TIFF</button>
+                <button id="exportFormats">Unduh CSV format</button>
+                <div class="scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Foto</th>
+                                <th>Format</th>
+                                <th>Ukuran (byte)</th>
+                                <th>Resolusi</th>
+                                <th>Karakteristik</th>
+                                <th>File</th>
+                            </tr>
+                        </thead>
+                        <tbody id="formatRows"></tbody>
+                    </table>
+                </div>
+                <div class="pair">
+                    <div>
+                        <h3>JPEG hasil encoding</h3>
+                        <img id="jpegPreview" alt="Pratinjau JPEG" />
+                    </div>
+                    <div>
+                        <h3>PNG hasil encoding</h3>
+                        <img id="pngPreview" alt="Pratinjau PNG" />
+                    </div>
+                </div>
+                <p>
+                    TIFF menyimpan piksel RGB yang sama dengan sumber terdekode (tanpa
+                    alpha); buka dengan aplikasi penampil TIFF untuk inspeksi visual.
+                </p>
+            </section>
+
+            <section>
+                <h2>5. Hubungan RGB dengan CMY/CMYK</h2>
+                <p id="cmy">
+                    Klik piksel pada citra asli untuk melihat konversi CMY dan CMYK
+                    ideal (bukan profil warna printer).
+                </p>
+                <p>
+                    RGB digunakan pada kamera dan layar; CMY/CMYK merupakan model
+                    subtraktif untuk pencetakan.
+                </p>
+            </section>
+            <p class="note">
+                Data disimpan dalam memori tab. Ekspor CSV dan gambar sebelum menutup
+                atau memuat ulang halaman. Foto tidak dikirim ke server.
+            </p>
+        </main>
+        <script src="script.js"></script>
+    </body>
+</html>
